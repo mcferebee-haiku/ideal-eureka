@@ -89,13 +89,14 @@ async function fetchPromptAndEntries() {
       const dayNum = now.getDate()
       setCurrentMonth(monthName)
 
-      // 2. Start the database fetch
-      const fetchTask = supabase
-        .from('prompts')
-        .select('*')
-        .ilike('month', monthName)
-        .eq('day', dayNum)
-        .single()
+    // 2. Start the database fetch
+const todayStr = new Date().toLocaleDateString('en-CA'); // 'YYYY-MM-DD' in local time, e.g. '2026-12-31'
+
+const fetchTask = supabase
+  .from('prompts')
+  .select('*')
+  .eq('created_at', todayStr)
+  .single()
       
       // 3. Wait for BOTH the database and the timer to finish
       const [promptResult] = await Promise.all([fetchTask, timer]);
